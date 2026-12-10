@@ -1,4 +1,4 @@
-## Uso del simulador
+# simu2026
 
 ## Version Python
 
@@ -9,6 +9,8 @@
 - python3.14 -m venv venv
 - source venv/bin/activate
 - python3 main.py workloads/example.csv
+
+## Uso del simulador
 
 El punto de entrada es `main.py`. Requiere un CSV (sin encabezado, separado por `;`) con las columnas `PID;TA;TI;Mem` donde:
 
@@ -39,5 +41,6 @@ Decisiones de diseño:
   memoria (best-fit) apenas se libera un bloque, antes de admitir nuevos procesos. No se expulsan procesos en memoria.
 - Los Listos/Suspendidos no pueden ejecutar hasta tener memoria.
 - Estado `Rechazado`: procesos de más de 450 kB, que nunca podrían ser admitidos. No cuentan en los promedios.
-- Tiempo de retorno = fin − arribo; tiempo de espera = retorno − irrupción.
+- Tiempo de retorno = fin − arribo
+- Tiempo de espera = retorno − irrupción.
 - En la tabla de memoria, "Fragmentación" es el tamaño de los bloques libres (en MVT no hay fragmentación interna).
