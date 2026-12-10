@@ -1,12 +1,23 @@
 ## Uso del simulador
 
-```
-python main.py workloads/example.csv
-```
+## Version Python
 
-El punto de entrada es `main.py`. Requiere un CSV (sin encabezado, separado por `;`) con las columnas
-`PID;TA;TI;Mem(kB)` (id, tiempo de arribo, tiempo de irrupción, tamaño). Hay cargas de prueba en `/workloads`.
-Dependencias: `pip install tabulate colorama`.
+- Python 3.14.2
+
+## Pasos para ejecutar el proyecto
+
+- python3.14 -m venv venv
+- source venv/bin/activate
+- python3 main.py workloads/example.csv
+
+El punto de entrada es `main.py`. Requiere un CSV (sin encabezado, separado por `;`) con las columnas `PID;TA;TI;Mem` donde:
+
+- PID: id del proceso
+- TA: tiempo de arribo
+- TI: tiempo de irrupción
+- Mem: tamaño en Kb del proceso
+
+Hay cargas de prueba en `/workloads`.
 
 La simulación avanza con **Enter** cada vez que llega un proceso o termina otro (`q` + Enter para salir).
 
@@ -30,12 +41,3 @@ Decisiones de diseño:
 - Estado `Rechazado`: procesos de más de 450 kB, que nunca podrían ser admitidos. No cuentan en los promedios.
 - Tiempo de retorno = fin − arribo; tiempo de espera = retorno − irrupción.
 - En la tabla de memoria, "Fragmentación" es el tamaño de los bloques libres (en MVT no hay fragmentación interna).
-
-## Version Python
-
-- Python 3.14.2
-
-## Pasos para ejecutar el proyecto
-
-- python3.14 -m venv venv
-- source venv/bin/activate
